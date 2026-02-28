@@ -1,0 +1,79 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+input, button {
+    border: 0;
+    outline: 0;
+}
+
+body {
+    font-family: 'Monserat', sans-serif;
+     -webkit-font-smoothing: antialiased;
+    background-color: rgb(41, 79, 66);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.card {
+flex-basis: 470px;
+flex-shrink: 1;
+flex-grow: 0;
+margin: 0px 15px;
+background: linear-gradient(180deg,#62b8f6 0%, #2c79c1 100% );
+color: white;
+border-radius: 20px;
+padding: 40px 20px;
+text-align: center;
+max-height: 230px;
+overflow: hidden;
+transition: all 3s ease;
+}
+
+.card.active {
+    max-height: 600px;
+}
+
+.card_title {
+    font-size: 32px;
+}
+
+
+#cityInput {
+    border-radius: 15px;
+    max-width: 210px;
+    font-size: 25px;
+    padding: 5px;
+} 
+
+#searchBtn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+
+.weather_info, #weatherIcon, #temperature, #description, #humidity, #cityName {
+   opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px); 
+    transition: all 0.4s ease;  
+}
+
+
+.card.active .weather_info,
+.card.active #description,
+.card.active #humidity,
+.card.active #cityName,
+.card.active #temperature,
+.card.active #weatherIcon {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
